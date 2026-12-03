@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="SEBOKE AI TRADING development dashboard">
+<link rel="manifest" href="manifest.json"><title>SEBOKE AI TRADING</title>
+<style>
+:root{--bg:#090a0c;--panel:#14161a;--panel2:#1b1e23;--gold:#d8ad52;--text:#f4f4f4;--muted:#9ba1aa;--line:#2b3038;--green:#57c995;--red:#ef7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 18px 15px;background:#0c0d0f;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--gold)}.subtitle{font-size:10px;letter-spacing:2px;color:var(--muted)}
+main{max-width:950px;margin:auto;padding:16px 14px 90px}.notice{padding:12px;border:1px solid #715b2d;background:#211b10;color:#f0d89f;border-radius:12px;font-size:12px;line-height:1.55;margin-bottom:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}
+.label{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.value{font-size:22px;font-weight:750;margin-top:5px}.gold{color:var(--gold)}.muted,.small{color:var(--muted)}.small{font-size:12px}
+h2{font-size:16px;margin:2px 0 12px}.pill{font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:20px;color:var(--gold)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab,button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650}
+.tab.active,button.primary{border-color:var(--gold);color:var(--gold)}button{cursor:pointer}
+.page{display:none}.page.active{display:block}.metric{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.metric:last-child{border:0}
+input[type=file]{width:100%;padding:12px;background:#0d0f12;border:1px dashed #555d68;border-radius:10px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#0c0d10;border-top:1px solid var(--line);padding:8px 3px;z-index:3}
+.bottom button{flex:1;border:0;background:transparent;color:var(--muted);font-size:11px;padding:10px 4px}.bottom button.active{color:var(--gold)}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d0f12;padding:12px;border-radius:10px;color:#cbd0d7;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bottom{max-width:950px;left:50%;transform:translateX(-50%);border-radius:14px 14px 0 0}}
+</style></head>
+<body>
+<header><div class="brand">SEBOKE</div><div class="subtitle">AI TRADING · XAU/EUR DEVELOPMENT</div></header>
+<main>
+<div class="notice"><b>STAGE 1 FOUNDATION</b> · CSV / SAMPLE DATA ONLY. No live feed, broker connection, trade execution or profit guarantee. Imported files are historical user-provided data.</div>
+<div class="row"><div><div class="label">Instrument</div><div class="value gold">XAU/EUR</div></div><span class="pill">DATA SOURCE: NOT CONNECTED</span></div>
+<nav class="tabs"><button class="tab active" data-tf="1H">1H</button><button class="tab" data-tf="4H">4H</button><button class="tab" data-tf="1D">1D</button></nav>
+<section id="dashboard" class="page active">
+<div class="grid">
+<div class="card"><div class="label">Imported candles</div><div class="value" id="candles">0</div><div class="small">No data imported yet</div></div>
+<div class="card"><div class="label">Last close</div><div class="value" id="lastclose">—</div><div class="small">From selected CSV</div></div>
+<div class="card"><div class="label">Strategies</div><div class="value gold">3</div><div class="small">Independent modules planned</div></div>
+<div class="card"><div class="label">Execution</div><div class="value">OFF</div><div class="small">No trading enabled</div></div>
+</div>
+<div class="card"><h2>Data overview</h2><div class="metric"><span>Data provenance</span><b id="provenance">No file loaded</b></div><div class="metric"><span>Timeframe selection</span><b id="tfvalue">1H</b></div><div class="metric"><span>Validation</span><b id="validation">Waiting for CSV</b></div><div class="metric"><span>Latest timestamp</span><b id="lasttime">—</b></div></div>
+</section>
+<section id="import" class="page">
+<div class="card"><h2>Import historical XAU/EUR candles</h2><p class="small">Choose a CSV with timestamp, open, high, low, close and optional volume columns. This browser preview validates basic formatting; backend validation and storage are the next step.</p>
+<input type="file" id="csvfile" accept=".csv,text/csv">
+<div id="importstatus" class="small" style="margin-top:12px">No file selected.</div><pre id="preview">CSV preview will appear here.</pre></div>
+<div class="card"><h2>Expected CSV headers</h2><pre>timestamp,open,high,low,close,volume
+2026-01-01T00:00:00Z,2250,2255,2248,2252,100</pre><p class="small">The example numbers are illustrative only, not real historical quotations.</p></div>
+</section>
+<section id="strategies" class="page">
+<div class="card"><h2>Independent strategy modules</h2><div class="metric"><span>Smart Confluence</span><b class="gold">Planned · rules pending</b></div><div class="metric"><span>Fenda V1</span><b class="gold">Planned · rules required</b></div><div class="metric"><span>714 Method</span><b class="gold">Planned · rules required</b></div><p class="small">All three will analyse independently. No strategy will be fabricated from incomplete rules. Exact entry, exit, confirmation and invalidation rules must be documented and tested before implementation.</p></div>
+</section>
+<section id="architecture" class="page">
+<div class="card"><h2>Stage 1 architecture</h2><div class="metric"><span>Frontend</span><b>Responsive PWA</b></div><div class="metric"><span>Backend</span><b>FastAPI (Python)</b></div><div class="metric"><span>Database</span><b>SQLite prototype</b></div><div class="metric"><span>Market input</span><b>CSV first</b></div><div class="metric"><span>Instrument scope</span><b>XAU/EUR only</b></div></div>
+<div class="card"><h2>Next build milestones</h2><p class="small">1. Connect frontend to backend API.<br>2. Validate and persist uploaded candles.<br>3. Add indicator tests.<br>4. Implement each strategy from verified rule specifications.<br>5. Build user-approved paper simulation.</p></div>
+</section>
+</main>
+<nav class="bottom"><button class="active" data-page="dashboard">Dashboard</button><button data-page="import">CSV Import</button><button data-page="strategies">Strategies</button><button data-page="architecture">Architecture</button></nav>
+<script>
+let selectedTF='1H', imported=[];
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))}));
+document.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));selectedTF=b.dataset.tf;document.getElementById('tfvalue').textContent=selectedTF}));
+function parseCSV(text){const lines=text.trim().split(/\r?\n/);if(lines.length<2)throw Error('CSV needs a header and at least one data row.');const headers=lines[0].split(',').map(x=>x.trim().toLowerCase());const required=['timestamp','open','high','low','close'];for(const h of required)if(!headers.includes(h))throw Error('Missing required column: '+h);const rows=lines.slice(1).map((line,i)=>{const cells=line.split(',');const o={};headers.forEach((h,j)=>o[h]=cells[j]?.trim());const t=Date.parse(o.timestamp);if(!Number.isFinite(t)||!/(Z|[+-]\d\d:\d\d)$/.test(o.timestamp))throw Error('Row '+(i+2)+': timestamp must be ISO-8601 with timezone.');for(const k of ['open','high','low','close']){o[k]=Number(o[k]);if(!Number.isFinite(o[k])||o[k]<=0)throw Error('Row '+(i+2)+': invalid '+k)}if(o.high<Math.max(o.open,o.close,o.low)||o.low>Math.min(o.open,o.close,o.high))throw Error('Row '+(i+2)+': invalid OHLC range.');o.timestamp=new Date(t).toISOString();o.volume=Number(o.volume||0);return o});rows.sort((a,b)=>a.timestamp.localeCompare(b.timestamp));for(let i=1;i<rows.length;i++)if(rows[i].timestamp===rows[i-1].timestamp)throw Error('Duplicate timestamp: '+rows[i].timestamp);return rows}
+document.getElementById('csvfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const rows=parseCSV(await f.text());imported=rows;document.getElementById('importstatus').textContent='Preview passed: '+rows.length+' candles. Not yet saved to backend.';document.getElementById('preview').textContent=JSON.stringify(rows.slice(0,5),null,2);document.getElementById('candles').textContent=rows.length;document.getElementById('lastclose').textContent=rows.at(-1).close.toFixed(2);document.getElementById('provenance').textContent='User CSV (historical)';document.getElementById('validation').textContent='Browser preview passed';document.getElementById('lasttime').textContent=rows.at(-1).timestamp}catch(err){document.getElementById('importstatus').textContent='Import rejected: '+err.message;document.getElementById('validation').textContent='Rejected';document.getElementById('preview').textContent='No data accepted.';imported=[]}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

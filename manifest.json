@@ -1,0 +1,9 @@
+{
+  "name": "SEBOKE AI TRADING",
+  "short_name": "SEBOKE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "description": "XAU/EUR market analysis development foundation"
+}
